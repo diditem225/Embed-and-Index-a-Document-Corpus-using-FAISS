@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAISS Semantic Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="search-panel">
+            <div>
+                <p class="eyebrow">Vector Similarity Search</p>
+                <h1>FAISS Semantic Search</h1>
+                <p class="intro">
+                    Search the document corpus with natural language and retrieve the most semantically similar results.
+                </p>
+            </div>
+
+            <form method="post" class="search-form">
+                <label for="query">Search query</label>
+                <div class="query-row">
+                    <input
+                        id="query"
+                        name="query"
+                        type="text"
+                        value="{{ query }}"
+                        placeholder="Ask something like: How can I use AI in industry?"
+                        required
+                    >
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-grid">
+            <div class="results-panel">
+                <div class="section-heading">
+                    <h2>Top Results</h2>
+                    <span>{{ results|length }} matches</span>
+                </div>
+
+                {% if results %}
+                    <ol class="results-list">
+                        {% for result in results %}
+                            <li>
+                                <div class="rank">{{ result.rank }}</div>
+                                <div>
+                                    <p>{{ result.document }}</p>
+                                    <span>L2 distance: {{ "%.4f"|format(result.distance) }}</span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <p class="empty">Enter a query to search the FAISS index.</p>
+                {% endif %}
+            </div>
+
+            <aside class="corpus-panel">
+                <div class="section-heading">
+                    <h2>Corpus</h2>
+                    <span>{{ corpus|length }} documents</span>
+                </div>
+
+                <ul class="corpus-list">
+                    {% for document in corpus %}
+                        <li>{{ document }}</li>
+                    {% endfor %}
+                </ul>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>
